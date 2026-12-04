@@ -32,13 +32,14 @@ Autonomous agents interacting with paid HTTP 402 endpoints or A2A `AP2` merchant
 
 ### Option 1: 1-Click `.mcpb` Bundle (Claude Desktop)
 
-Download [`a2a-x402-guard-mcp.mcpb`](https://github.com/khoap1220-hue/a2a-x402-guard-mcp/releases/download/v1.0.0/a2a-x402-guard-mcp.mcpb) from the [v1.0.0 Release](https://github.com/khoap1220-hue/a2a-x402-guard-mcp/releases/tag/v1.0.0) and open it in Claude Desktop (`manifest_version: "0.3"`, zero `pip` install step).
+Download [`a2a-x402-guard-mcp.mcpb`](https://github.com/khoap1220-hue/a2a-x402-guard-mcp/releases/latest/download/a2a-x402-guard-mcp.mcpb) from the [v1.0.0 Release](https://github.com/khoap1220-hue/a2a-x402-guard-mcp/releases/tag/v1.0.0) and open it in Claude Desktop (`manifest_version: "0.3"`, zero `pip` install step).
 
-### Option 2: `pip` / `uvx` CLI & MCP Server
+### Option 2: Zero-Install `uvx` Prebuilt Wheel CLI & MCP Server
 
 ```bash
-pip install a2a-x402-guard-mcp
-a2a-x402-guard-mcp selftest --json
+# Works immediately with zero install (0 external dependencies)
+uvx --from https://github.com/khoap1220-hue/a2a-x402-guard-mcp/releases/latest/download/a2a_x402_guard_mcp-1.0.0-py3-none-any.whl a2a-x402-guard-mcp selftest --json
+claude mcp add a2a-x402-guard -- uvx --from https://github.com/khoap1220-hue/a2a-x402-guard-mcp/releases/latest/download/a2a_x402_guard_mcp-1.0.0-py3-none-any.whl a2a-x402-guard-mcp-server
 ```
 
 ### Option 3: MCP Client Configuration (`claude_desktop_config.json` / Cursor / VS Code)
