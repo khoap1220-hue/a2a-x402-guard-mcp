@@ -1,0 +1,10 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include server.json
+include manifest.json
+include glama.json
+include icon.png
+include a2a_x402_launcher.py
+recursive-include assets *.svg
+recursive-include src *.py

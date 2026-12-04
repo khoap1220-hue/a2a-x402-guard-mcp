@@ -1,0 +1,124 @@
+{
+  "manifest_version": "0.3",
+  "name": "a2a-x402-guard-mcp",
+  "display_name": "x402 & AP2 Agentic Payment Mandate, Spend-Cap & Settlement Guard",
+  "version": "1.0.0",
+  "description": "Zero-dependency x402 HTTP 402 & AP2 Agentic Payment Mandate, Spend-Cap, CAIP-2 Asset & A2A v1.0.1 agent-card Guard.",
+  "long_description": "Deterministic zero-dependency (100% Python >= 3.10 stdlib) security firewall for autonomous agent payments across HTTP 402 (x402) and A2A AP2 (Agent Payments Protocol). Audits PAYMENT-REQUIRED, X-PAYMENT, and PAYMENT-SIGNATURE headers across Base USDC (EIP-3009), Base Sepolia, Solana USDC/SOL, and Stacks sBTC; enforces SPEC_CLASS_09 integer-only minor-unit spend caps, basis-point fee math, and SQLite WAL nonce replay protection; verifies Ed25519 + RFC 8785 JCS CartMandates; scaffolds S4-REJECT-005-safe A2A v1.0.1 agent-card.json bundles; and verifies settlement webhooks.",
+  "author": {
+    "name": "Khoa Phan",
+    "email": "khoa@khoaphan.dev",
+    "url": "https://khoaphan.dev/services/?ref=mcpb-a2a-x402-guard-mcp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/khoap1220-hue/a2a-x402-guard-mcp"
+  },
+  "homepage": "https://khoaphan.dev/a2a-iq/?ref=mcpb-a2a-x402-guard-mcp",
+  "documentation": "https://khoaphan.dev/a2a-iq/",
+  "support": "https://github.com/khoap1220-hue/a2a-x402-guard-mcp/issues",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": [
+    "x402",
+    "a2a",
+    "ap2",
+    "agent-card",
+    "agent-payments",
+    "usdc",
+    "sbtc",
+    "ed25519",
+    "mcpb"
+  ],
+  "user_config": {
+    "default_max_tx_usdc_atomic": {
+      "type": "string",
+      "title": "Default Per-Tx Spend Cap (USDC Atomic Units)",
+      "description": "Optional integer per-transaction spend ceiling in 6-decimal USDC atomic units (e.g. 5000000 = 5.000000 USDC) applied when max_per_tx_minor is omitted.",
+      "default": "5000000",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  },
+  "tools": [
+    {
+      "name": "x402_inspect_payment_header",
+      "description": "Parse & audit HTTP 402 PAYMENT-REQUIRED, X-PAYMENT, and PAYMENT-SIGNATURE headers across Base USDC (EIP-3009), Base Sepolia, Solana USDC/SOL, and Stacks sBTC."
+    },
+    {
+      "name": "x402_enforce_spend_policy",
+      "description": "Deterministic SPEC_CLASS_09 integer minor-unit spend-cap, basis-point fee, slippage, allowlist & SQLite WAL / stateless nonce replay gate."
+    },
+    {
+      "name": "ap2_verify_cart_mandate",
+      "description": "Verify A2A AP2 IntentMandate & CartMandate line-item integer sums, ISO-4217/crypto exponents, TTL, human confirmation threshold & Ed25519 + RFC 8785 JCS signatures."
+    },
+    {
+      "name": "x402_scaffold_agent_card_extension",
+      "description": "Generate HTTP 402 PAYMENT-REQUIRED JSON/base64 headers and S4-REJECT-005-safe Ed25519-signed A2A v1.0.1 agent-card.json + jwks.json bundles."
+    },
+    {
+      "name": "x402_convert_atomic_units",
+      "description": "Exact Decimal <-> integer minor/atomic unit converter (USD, EUR, VND, JPY, KWD, USDC, sBTC, SOL, WEI) rejecting fractional sub-atomic dust."
+    },
+    {
+      "name": "x402_verify_settlement_webhook",
+      "description": "Constant-time hmac.compare_digest / Ed25519 settlement webhook & idempotency_key deduplication verifier with SPEC_CLASS_14 DLP redaction."
+    }
+  ],
+  "prompts": [
+    {
+      "name": "audit-402-payment-challenge",
+      "description": "Decode an HTTP 402 PAYMENT-REQUIRED or X-PAYMENT header, verify CAIP-2 asset authenticity, and evaluate spend-cap policy.",
+      "arguments": [
+        "header_value",
+        "max_per_tx_minor"
+      ],
+      "text": "Inspect `${arguments.header_value}` with `x402_inspect_payment_header` and enforce spend cap `${arguments.max_per_tx_minor}` via `x402_enforce_spend_policy`."
+    },
+    {
+      "name": "verify-ap2-cart-mandate",
+      "description": "Verify an A2A AP2 CartMandate or IntentMandate envelope across minor-unit math, TTL, and pure-Python Ed25519 + RFC 8785 JCS signatures.",
+      "arguments": [
+        "mandate_json",
+        "public_key"
+      ],
+      "text": "Verify AP2 mandate `${arguments.mandate_json}` against `${arguments.public_key}` using `ap2_verify_cart_mandate`."
+    },
+    {
+      "name": "add-x402-pricing-to-agent-card",
+      "description": "Scaffold HTTP 402 PAYMENT-REQUIRED headers and an S4-REJECT-005-safe signed A2A v1.0.1 agent-card.json + jwks.json bundle.",
+      "arguments": [
+        "agent_name",
+        "endpoint_url",
+        "payee_address",
+        "price_usdc_decimal"
+      ],
+      "text": "Convert `${arguments.price_usdc_decimal}` USDC via `x402_convert_atomic_units` and scaffold a signed A2A v1.0.1 bundle for `${arguments.agent_name}` at `${arguments.endpoint_url}` paying `${arguments.payee_address}` via `x402_scaffold_agent_card_extension`."
+    }
+  ],
+  "server": {
+    "type": "python",
+    "entry_point": "a2a_x402_launcher.py",
+    "mcp_config": {
+      "command": "python",
+      "args": [
+        "-B",
+        "${__dirname}/a2a_x402_launcher.py"
+      ],
+      "env": {
+        "X402_DEFAULT_MAX_TX_USDC_ATOMIC": "${user_config.default_max_tx_usdc_atomic}"
+      }
+    }
+  }
+}

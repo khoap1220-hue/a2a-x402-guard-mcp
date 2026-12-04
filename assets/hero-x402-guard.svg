@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="a2a-x402-guard-mcp Architecture Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#022c22"/>
+      <stop offset="52%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="emeraldAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="amberCoin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="360" rx="18" fill="url(#bgGrad)"/>
+  <rect x="8" y="8" width="1184" height="344" rx="14" fill="none" stroke="#10b981" stroke-opacity="0.32" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <circle cx="58" cy="54" r="24" fill="url(#amberCoin)" stroke="#fef3c7" stroke-width="2"/>
+  <text x="58" y="60" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="800" fill="#022c22">402</text>
+  <text x="98" y="49" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="800" fill="#ecfdf5">a2a-x402-guard-mcp</text>
+  <text x="98" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#a7f3d0">Zero-Dependency x402 HTTP 402 &amp; AP2 Agentic Payment Mandate, Spend-Cap &amp; A2A v1.0.1 Guard (.mcpb v0.3)</text>
+
+  <rect x="980" y="32" width="186" height="34" rx="17" fill="#065f46" stroke="#34d399" stroke-width="1.2"/>
+  <text x="1073" y="54" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#fef3c7">100% STDLIB • &lt;50ms</text>
+
+  <!-- Left Card: Untrusted Payment Envelopes -->
+  <rect x="34" y="102" width="320" height="224" rx="12" fill="#06281f" fill-opacity="0.88" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.4"/>
+  <text x="54" y="132" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#fbbf24">1. x402 &amp; AP2 Wire Envelopes</text>
+  <text x="54" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#d1fae5">• HTTP 402 PAYMENT-REQUIRED</text>
+  <text x="54" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#d1fae5">• X-PAYMENT / PAYMENT-SIGNATURE</text>
+  <text x="54" y="208" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#d1fae5">• EIP-3009 Base USDC (eip155:8453)</text>
+  <text x="54" y="232" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#d1fae5">• Solana USDC &amp; Stacks sBTC</text>
+  <text x="54" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#d1fae5">• AP2 IntentMandate &amp; CartMandate</text>
+  <text x="54" y="280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#d1fae5">• HMAC / Ed25519 Webhooks</text>
+  <text x="54" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#6ee7b7">JSON • Base64 • Base64URL • JWS</text>
+
+  <!-- Arrow 1 -->
+  <line x1="356" y1="214" x2="414" y2="214" stroke="#fbbf24" stroke-width="2.5"/>
+  <polygon points="414,207 428,214 414,221" fill="#fbbf24"/>
+
+  <!-- Center Card: Deterministic Guard Core -->
+  <rect x="430" y="102" width="350" height="224" rx="12" fill="#0b3b2e" stroke="#fbbf24" stroke-opacity="0.8" stroke-width="1.8"/>
+  <text x="452" y="132" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#fef3c7">2. SPEC_CLASS_09 &amp; Crypto Guard</text>
+  <text x="452" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#ecfdf5">✓ Zero IEEE-754 Floats (Int Minor)</text>
+  <text x="452" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#ecfdf5">✓ Per-Tx, Daily Cap &amp; Fee/Slippage</text>
+  <text x="452" y="208" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#ecfdf5">✓ SQLite WAL Nonce Replay Lock</text>
+  <text x="452" y="232" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#ecfdf5">✓ Pure-Python RFC 8032 Ed25519</text>
+  <text x="452" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#ecfdf5">✓ RFC 8785 JCS + S4-REJECT-005</text>
+  <text x="452" y="280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#ecfdf5">✓ SPEC_CLASS_14 Webhook DLP Scrub</text>
+  <text x="452" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#fde68a">6 Tools • 3 Prompts • 2 Resources</text>
+
+  <!-- Arrow 2 -->
+  <line x1="782" y1="214" x2="840" y2="214" stroke="#34d399" stroke-width="2.5"/>
+  <polygon points="840,207 854,214 840,221" fill="#34d399"/>
+
+  <!-- Right Card: MCP Hosts & Signed A2A Nodes -->
+  <rect x="856" y="102" width="310" height="224" rx="12" fill="#06281f" fill-opacity="0.88" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.4"/>
+  <text x="876" y="132" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#34d399">3. MCP Hosts &amp; A2A v1.0.1</text>
+  <text x="876" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#d1fae5">• Claude Desktop (.mcpb 1-Click)</text>
+  <text x="876" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#d1fae5">• Cursor / Windsurf / VS Code</text>
+  <text x="876" y="208" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#d1fae5">• /.well-known/agent-card.json</text>
+  <text x="876" y="232" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#d1fae5">• /.well-known/jwks.json (EdDSA)</text>
+  <text x="876" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#d1fae5">• 0/2/3/6/8/9/18-Dec Exact Units</text>
+  <text x="876" y="280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#d1fae5">• Verified Settlement Receipts</text>
+  <text x="876" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#a7f3d0">khoaphan.dev/a2a-iq • /webhooks</text>
+</svg>
